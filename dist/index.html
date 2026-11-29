@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173f3a" />
+  <meta name="description" content="Offline-first antenatal screening with explainable red flags and referral handover." />
+  <title>MaternalScreen · Offline antenatal screening</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MaternalScreen home">
+        <span class="brand-mark">M</span>
+        <span><strong>MaternalScreen</strong><small>OFFLINE CARE WORKFLOW</small></span>
+      </a>
+      <div class="connection"><span class="status-dot"></span><div><strong id="network-label">Offline ready</strong><small id="network-detail">Records stay on this device</small></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-button active" data-panel="screen"><span>01</span> Screen</button>
+        <button class="nav-button" data-panel="visits"><span>02</span> Visit history</button>
+        <button class="nav-button" data-panel="queue"><span>03</span> Referral queue <b id="queue-count">0</b></button>
+      </nav>
+      <div class="sidebar-note"><b>Local by design.</b><p>No account. No cloud. No patient data leaves this browser.</p></div>
+      <div class="sidebar-footer">GenHacks 2026 · Healthcare track<button id="reset-data" class="reset-button" type="button">Reset local data</button></div>
+    </aside>
+
+    <main id="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">ANTENATAL TRIAGE / FIRST CONTACT</p><h1>A safer first five minutes.</h1></div>
+        <div class="topbar-actions"><span class="privacy-chip">● Device-only</span><button id="print-button" class="icon-button" title="Print current referral" aria-label="Print current referral">Print</button></div>
+      </header>
+
+      <section id="panel-screen" class="panel active">
+        <div class="hero-strip">
+          <div><span class="soft-chip">EXPLAINABLE BY DEFAULT</span><h2>Screen. Explain. Refer.</h2><p>Capture the minimum maternal observations, surface red flags immediately, and create a handover record that works without a network.</p></div>
+          <div class="hero-metric"><strong>4</strong><span>states in one workflow</span><small>Intake · Risk · Referral · Handover</small></div>
+        </div>
+
+        <section id="onboarding" class="onboarding" hidden aria-labelledby="onboarding-title">
+          <div><span class="soft-chip">FIRST RUN · 60 SECONDS</span><h2 id="onboarding-title">Start with a real scenario.</h2><p>Load a synthetic severe-BP case to see the complete screening, referral and handover workflow. No patient data is included.</p></div>
+          <div class="onboarding-actions"><button id="onboard-demo" class="primary" type="button">Load demo case</button><button id="onboard-blank" class="ghost" type="button">Start blank</button></div>
+        </section>
+
+        <section id="dashboard-stats" class="dashboard-stats" aria-label="Local product metrics"></section>
+
+        <div class="workspace-grid">
+          <article class="card intake-card">
+            <div class="card-heading"><div><span class="step-label">STEP 01</span><h3>Maternal intake</h3></div><span class="muted">Required: BP + gestational age</span></div>
+            <form id="screen-form">
+              <label class="field full"><span>Local patient label</span><input id="patient-label" maxlength="60" placeholder="e.g. ANC-024" autocomplete="off" /></label>
+              <div class="vitals-grid">
+                <label class="field"><span>Gestational age <b>weeks</b></span><input id="gestationalWeeks" type="number" min="0" max="45" inputmode="numeric" placeholder="e.g. 32" /></label>
+                <label class="field"><span>Systolic BP <b>mmHg</b></span><input id="systolic" type="number" min="50" max="300" inputmode="numeric" placeholder="e.g. 118" /></label>
+                <label class="field"><span>Diastolic BP <b>mmHg</b></span><input id="diastolic" type="number" min="30" max="200" inputmode="numeric" placeholder="e.g. 76" /></label>
+              </div>
+              <div class="two-fields">
+                <label class="field"><span>Vaginal bleeding</span><select id="bleeding"><option value="none">None</option><option value="moderate">Moderate / spotting</option><option value="heavy">Heavy</option></select></label>
+                <label class="field"><span>Fetal movement</span><select id="fetalMovement"><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="unknown">Unknown / not assessed</option></select></label>
+              </div>
+              <fieldset class="symptoms"><legend>Symptoms and history</legend><div class="symptom-grid">
+                <label><input id="severeHeadache" type="checkbox" /><span>Severe headache</span></label>
+                <label><input id="visualDisturbance" type="checkbox" /><span>Visual disturbance</span></label>
+                <label><input id="ruqPain" type="checkbox" /><span>RUQ / epigastric pain</span></label>
+                <label><input id="seizure" type="checkbox" /><span>Seizure</span></label>
+                <label><input id="leakingFluid" type="checkbox" /><span>Leaking fluid</span></label>
+                <label><input id="fever" type="checkbox" /><span>Fever</span></label>
+                <label><input id="vomiting" type="checkbox" /><span>Persistent vomiting</span></label>
+                <label><input id="severeAbdominalPain" type="checkbox" /><span>Severe abdominal pain</span></label>
+                <label><input id="facialSwelling" type="checkbox" /><span>Facial swelling</span></label>
+                <label><input id="reducedUrine" type="checkbox" /><span>Reduced urine</span></label>
+                <label><input id="previousPreeclampsia" type="checkbox" /><span>Previous pre-eclampsia</span></label>
+                <label><input id="diabetes" type="checkbox" /><span>Diabetes</span></label>
+                <label><input id="twinPregnancy" type="checkbox" /><span>Twin pregnancy</span></label>
+              </div></fieldset>
+              <div class="form-actions"><button id="analyze" class="primary" type="submit">Run local screen <span>→</span></button><button id="clear" class="ghost" type="button">Clear</button></div>
+            </form>
+            <div class="demo-row"><span>Try a scenario</span><button data-demo="danger" type="button">Severe BP</button><button data-demo="movement" type="button">Reduced movement</button><button data-demo="normal" type="button">Routine visit</button></div>
+          </article>
+
+          <article class="card result-card" id="result-card">
+            <div id="empty-result" class="empty-result"><div class="pulse-ring"><span>+</span></div><h3>Your screening result appears here.</h3><p>Every decision lists the exact observations that triggered it. Nothing is sent to a server.</p><div class="empty-rule"><span>01</span> Enter observations <span>02</span> Review reasons <span>03</span> Hand over referral</div></div>
+            <div id="result-content" hidden>
+              <div class="card-heading"><div><span class="step-label">STEP 02</span><h3>Screen result</h3></div><span id="result-id" class="record-id"></span></div>
+              <div id="result-banner" class="result-banner"><div><span id="level-pill" class="level-pill"></span><h2 id="result-title"></h2><p id="result-summary"></p></div><div class="risk-score"><strong id="risk-score">0</strong><span>rule weight</span></div></div>
+              <div class="result-section"><h4>Why this result</h4><div id="reason-list" class="reason-list"></div></div>
+              <div class="route-box"><span class="route-icon">↗</span><div><small id="route-urgency"></small><h4 id="route-destination"></h4><p id="route-action"></p></div></div>
+              <details class="referral-details" open><summary>Structured referral <span>JSON</span></summary><pre id="referral-json"></pre><div class="referral-actions"><button id="copy-referral" class="primary small" type="button">Copy JSON</button><button id="download-referral" class="ghost small" type="button">Download</button></div></details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="panel-visits" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">LONGITUDINAL VIEW</p><h2>Visit history</h2><p>Compare blood pressure and risk level across contacts on this device.</p></div><div class="heading-actions"><button id="export-json" class="ghost" type="button">Export JSON</button><button id="export-csv" class="ghost" type="button">Export CSV</button><button class="ghost" data-go="screen" type="button">+ New screen</button></div></div>
+        <div class="chart-card"><div class="chart-heading"><div><h3>Blood pressure trend</h3><p>Every point is a saved visit. Lines mark 140 and 160 mmHg systolic.</p></div><span id="chart-summary" class="muted"></span></div><svg id="bp-chart" viewBox="0 0 720 220" role="img" aria-label="Systolic blood pressure trend"></svg></div>
+        <div id="trend-summary" class="trend-summary"></div>
+        <div id="visits-list" class="record-list"></div>
+      </section>
+
+      <section id="panel-queue" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">HANDOVER WORKFLOW</p><h2>Referral queue</h2><p>Pending referrals stay on this device until a health worker marks the handover complete.</p></div><span id="queue-summary" class="privacy-chip"></span></div>
+        <div id="queue-list" class="record-list"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><span class="step-label">LOCAL RECORD</span><h2 id="dialog-title">Visit detail</h2></div><button id="dialog-close" class="icon-button" type="button" aria-label="Close record detail">Close</button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
